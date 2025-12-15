@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Management – Dashboard</title>
+  <link rel="stylesheet" href="users.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2 class="logo">User Management</h2>
+      <div class="user-info">
+        Logged in as:
+        <span id="user-email"></span>
+      </div>
+      <button id="logout-btn" class="secondary-btn">Logout</button>
+    </aside>
+
+    <main class="content">
+      <header class="content-header">
+        <h1>Users</h1>
+        <p class="muted">Manage all registered users in the system</p>
+      </header>
+
+      <section class="card">
+        <div id="status" class="status muted"></div>
+
+        <div class="create-user">
+          <h3>Create new user</h3>
+          <div class="create-grid">
+            <input id="new-name" type="text" placeholder="Full name">
+            <input id="new-email" type="email" placeholder="Email">
+            <input id="new-role" type="text" placeholder="Role (e.g. user/admin)">
+            <input id="new-password" type="password" placeholder="Temp password">
+            <button id="create-btn" class="primary-btn">Add user</button>
+          </div>
+        </div>
+
+        <!-- Simple reset-password area -->
+        <div class="create-user" style="margin-top: 1.5rem;">
+          <h3>Reset password for selected user ID</h3>
+          <div class="create-grid">
+            <input id="reset-user-id" type="number" placeholder="User ID">
+            <input id="reset-temp-password" type="password" placeholder="New temp password">
+            <button id="reset-btn" class="secondary-btn">Reset password</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="users-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Created</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Filled by users.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="users.js"></script>
+</body>
+</html>
